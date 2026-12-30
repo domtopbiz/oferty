@@ -1,15 +1,14 @@
 (function () {
   // Реестр активных номеров оферт (добавляйте новых партнёров сюда в 1 строку)
   const VALID_OFFERS = {
-    'Б05': 'Центр защиты «твойЮрист» (Брянск)',
-    'И01': 'Партнёр (Иркутск)',
-    'АДМИН': 'Цифровое агентство (Администратор)',
-    'TOP': 'Цифровое агентство (Администратор)'
+    'Б05': 'Брянск • твойЮрист',
+    'И01': 'Иркутск',
+    'АДМИН': 'Администратор',
+    'TOP': 'Администратор'
   };
 
   const STORAGE_KEY = 'ca_partner_offer_v1';
 
-  // Приводим ввод к единому виду: убираем №, пробелы, дефисы, приводим латинские двойники к кириллице
   function normalizeOffer(raw) {
     if (!raw) return '';
     const map = {
@@ -26,32 +25,27 @@
     return saved && Object.prototype.hasOwnProperty.call(VALID_OFFERS, saved);
   }
 
+  function renderPartnerChip(code) {
+    const slot = document.getElementById('partnerSlot');
+    if (!slot) return;
+    slot.innerHTML =
+      '<div class="partner-chip">' +
+        '<span>Оферта <strong>№ ' + code + '</strong></span>' +
+        '<button type="button" id="partnerLogoutBtn" class="partner-logout-btn">Сменить</button>' +
+      '</div>';
+
+    document.getElementById('partnerLogoutBtn').addEventListener('click', function () {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+  }
+
   function unlock(code) {
     localStorage.setItem(STORAGE_KEY, code);
     const gate = document.getElementById('offerGate');
     if (gate) gate.remove();
     document.body.classList.remove('gate-locked');
-    renderPartnerBadge(code);
-  }
-
-  function renderPartnerBadge(code) {
-    const existing = document.getElementById('partnerSessionBar');
-    if (existing) existing.remove();
-    const container = document.querySelector('.container');
-    if (!container) return;
-
-    const bar = document.createElement('div');
-    bar.id = 'partnerSessionBar';
-    bar.className = 'partner-session-bar';
-    bar.innerHTML =
-      '<span>Доступ открыт по оферте: <strong>№ ' + code + '</strong> (' + VALID_OFFERS[code] + ')</span>' +
-      '<button type="button" id="partnerLogoutBtn" class="partner-logout-btn">Сменить № оферты</button>';
-
-    container.appendChild(bar);
-    document.getElementById('partnerLogoutBtn').addEventListener('click', function () {
-      localStorage.removeItem(STORAGE_KEY);
-      location.reload();
-    });
+    renderPartnerChip(code);
   }
 
   function showGate() {
@@ -61,15 +55,15 @@
     overlay.className = 'gate-overlay';
     overlay.innerHTML =
       '<div class="gate-modal">' +
-        '<div class="gate-badge">Закрытая база знаний • Цифровое агентство</div>' +
-        '<h2>Подтвердите доступ партнёра</h2>' +
-        '<p class="gate-desc">Введите номер вашей персональной оферты (указан в шапке документа, например: <strong>Б05</strong>). Вводится один раз — браузер запомнит доступ.</p>' +
+        '<div class="gate-logo">ЦА</div>' +
+        '<h2>Вход в базу знаний</h2>' +
+        '<p class="gate-desc">Введите номер вашей оферты (например, <strong>Б05</strong>). Вводится один раз — браузер запомнит доступ.</p>' +
         '<form id="offerGateForm">' +
-          '<input type="text" id="offerCodeInput" class="gate-input" placeholder="Например: Б05" autocomplete="off" required />' +
+          '<input type="text" id="offerCodeInput" class="gate-input" placeholder="Номер оферты (например: Б05)" autocomplete="off" required />' +
           '<div id="offerGateError" class="gate-error"></div>' +
-          '<button type="submit" class="gate-submit">Войти в базу знаний</button>' +
+          '<button type="submit" class="gate-submit">Продолжить</button>' +
         '</form>' +
-        '<p class="gate-help">Не помните номер оферты? Напишите вашему менеджеру в рабочий чат MAX.</p>' +
+        '<p class="gate-help">Не помните номер? Напишите менеджеру в рабочий чат MAX.</p>' +
       '</div>';
 
     document.body.appendChild(overlay);
@@ -91,7 +85,18 @@
     });
   }
 
-  // Поддержка быстрого параметра ?offer=Б05 (если нужно дать авто-вход)
+  function initLightbox() {
+    document.querySelectorAll('.step-media img').forEach(img => {
+      img.addEventListener('click', () => {
+        const lb = document.createElement('div');
+        lb.className = 'lightbox-overlay';
+        lb.innerHTML = '<img src="' + img.src + '" alt="' + (img.alt || '') + '">';
+        lb.addEventListener('click', () => lb.remove());
+        document.body.appendChild(lb);
+      });
+    });
+  }
+
   const params = new URLSearchParams(window.location.search);
   const urlOffer = normalizeOffer(params.get('offer'));
   if (urlOffer && Object.prototype.hasOwnProperty.call(VALID_OFFERS, urlOffer)) {
@@ -102,8 +107,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initLightbox();
     if (isAuthorized()) {
-      renderPartnerBadge(localStorage.getItem(STORAGE_KEY));
+      renderPartnerChip(localStorage.getItem(STORAGE_KEY));
     } else {
       showGate();
     }

@@ -8,129 +8,136 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="badge">Закрытый портал партнёров • Цифровое агентство</div>
-      <h1>База знаний и пошаговые инструкции</h1>
-      <p class="subtitle">Короткие инструкции для быстрого запуска: доступы, соцсети, Яндекс Карты, 2ГИС и сайт.</p>
-    </div>
-
-    <div class="search-panel">
-      <div class="search-wrap">
-        <input type="text" id="searchInput" class="search-input" placeholder="Напишите ваш вопрос (например: гугл, смс, права вк, фото входа)..." autocomplete="off">
-        <button type="button" id="searchClear" class="search-clear" title="Очистить">×</button>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">ЦА</span>
+          <span>Цифровое агентство <span class="brand-sub">· База знаний</span></span>
+        </a>
+        <div id="partnerSlot"></div>
       </div>
+    </header>
 
-      <div class="quick-hints">
-        <span>Часто ищут:</span>
-        <button type="button" class="hint-btn" data-q="google">Google-аккаунт</button>
-        <button type="button" class="hint-btn" data-q="вк админ">Права в ВК</button>
-        <button type="button" class="hint-btn" data-q="фото входа">Фото для Карт</button>
-        <button type="button" class="hint-btn" data-q="смс">Не приходит SMS</button>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Чем мы можем помочь?</h1>
+        <p class="hero-sub">Пошаговые инструкции по запускам, доступам, соцсетям и геосервисам</p>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Опишите задачу (например: гугл, смс, права вк, фото офиса)..." autocomplete="off">
+          <button type="button" id="searchClear" class="search-clear" title="Очистить">×</button>
+        </div>
+
+        <div class="quick-hints">
+          <span>Популярное:</span>
+          <button type="button" class="hint-btn" data-q="google">Google-аккаунт</button>
+          <button type="button" class="hint-btn" data-q="вк админ">Права в ВК</button>
+          <button type="button" class="hint-btn" data-q="фото входа">Фото для Карт</button>
+          <button type="button" class="hint-btn" data-q="смс">Не приходит SMS</button>
+        </div>
+
+        <div class="tabs" id="categoryTabs">
+          <button type="button" class="tab-btn active" data-cat="all">Все инструкции</button>
+          <button type="button" class="tab-btn" data-cat="start">Старт и доступы</button>
+          <button type="button" class="tab-btn" data-cat="social">Соцсети</button>
+          <button type="button" class="tab-btn" data-cat="maps">Яндекс и 2ГИС</button>
+          <button type="button" class="tab-btn" data-cat="site">Сайт и Beget</button>
+          <button type="button" class="tab-btn" data-cat="work">Заявки и 152-ФЗ</button>
+        </div>
       </div>
+    </section>
 
-      <div class="tabs" id="categoryTabs">
-        <button type="button" class="tab-btn active" data-cat="all">Все инструкции</button>
-        <button type="button" class="tab-btn" data-cat="start">Старт и доступы</button>
-        <button type="button" class="tab-btn" data-cat="social">Соцсети</button>
-        <button type="button" class="tab-btn" data-cat="maps">Яндекс и 2ГИС</button>
-        <button type="button" class="tab-btn" data-cat="site">Сайт и Beget</button>
-        <button type="button" class="tab-btn" data-cat="work">Заявки и 152-ФЗ</button>
-      </div>
-    </div>
-
-    <div class="content">
+    <main class="main">
+      <div class="section-label">Инструкции партнёра</div>
       <div class="cards-grid" id="cardsGrid">
-        <!-- 01 -->
         <a class="guide-card" href="01-google-akkaunt.html" data-cat="start" data-keywords="google гугл аккаунт почта gmail гмейл регистрация создать смс не приходит код телефон vpn впн диск таблицы flow">
           <div>
             <div class="card-meta">
               <span class="tag-pill">Старт и доступы</span>
-              <span style="font-size:12px;color:#64748b;">5 мин</span>
+              <span class="card-time">5 мин</span>
             </div>
             <h3>01. Как создать рабочий Google-аккаунт для проекта</h3>
-            <p>Пошаговая регистрация отдельной почты Gmail для Google Диска, таблиц и нейросетей, плюс решение проблемы с SMS в РФ.</p>
+            <p>Регистрация отдельной почты Gmail для Диска, таблиц и нейросетей + обход ошибки SMS в РФ.</p>
           </div>
           <div class="card-action">Открыть инструкцию →</div>
         </a>
 
-        <!-- 02 -->
         <a class="guide-card" href="02-prava-vk.html" data-cat="social" data-keywords="вк вконтакте vk группа сообщество права администратор админ доступ выдать передать телефон компьютер руководитель владелец">
           <div>
             <div class="card-meta">
               <span class="tag-pill">Соцсети</span>
-              <span style="font-size:12px;color:#64748b;">2 мин</span>
+              <span class="card-time">2 мин</span>
             </div>
             <h3>02. Как выдать права администратора в группе ВКонтакте</h3>
-            <p>Инструкция отдельно для телефона и компьютера: какую роль выбрать и почему вы остаётесь единственным владельцем группы.</p>
+            <p>Пошагово с телефона и компьютера: какую роль выбрать, чтобы вы остались единственным владельцем.</p>
           </div>
           <div class="card-action">Открыть инструкцию →</div>
         </a>
 
-        <!-- 03 -->
         <a class="guide-card" href="03-foto-ofisa-dlya-kart.html" data-cat="maps" data-keywords="фото фотографии снимки офис фасад вход вывеска дверь кабинет портрет руководитель яндекс карты бизнес 2гис модерация как пройти">
           <div>
             <div class="card-meta">
-              <span class="tag-pill">Яндекс и 2ГИС</span>
-              <span style="font-size:12px;color:#64748b;">5 мин</span>
+              <span class="tag-pill tag-green">Яндекс и 2ГИС</span>
+              <span class="card-time">5 мин</span>
             </div>
             <h3>03. Какие фото офиса нужны для Яндекс Карт, 2ГИС и сайта</h3>
-            <p>Точный список из 6–7 живых снимков с телефона, чтобы карточка офиса прошла модерацию и получила «синюю галочку» с первого раза.</p>
+            <p>Чек-лист из 6 живых кадров с телефона, чтобы карточка прошла модерацию с первого раза.</p>
           </div>
           <div class="card-action">Открыть инструкцию →</div>
         </a>
 
-        <!-- Планируемые разделы -->
         <div class="guide-card soon" data-cat="maps" data-keywords="верификация синяя галочка подтверждение прав яндекс бизнес 2гис звонок видео">
           <div>
             <div class="card-meta">
               <span class="tag-pill tag-soon">Скоро</span>
-              <span style="font-size:12px;color:#9ca3af;">Яндекс и 2ГИС</span>
+              <span class="card-time">Яндекс и 2ГИС</span>
             </div>
             <h3>04. Подтверждение прав («синяя галочка») в Яндекс Бизнесе и 2ГИС</h3>
             <p>Как быстро подтвердить офис по телефону, SMS или короткому видео.</p>
           </div>
-          <div class="card-action" style="color:#9ca3af;">В подготовке</div>
+          <div class="card-action" style="color:#9aa0a6;">В подготовке</div>
         </div>
 
         <div class="guide-card soon" data-cat="site" data-keywords="домен хостинг beget бегет регистрация сайта продление доступ">
           <div>
             <div class="card-meta">
               <span class="tag-pill tag-soon">Скоро</span>
-              <span style="font-size:12px;color:#9ca3af;">Сайт и Beget</span>
+              <span class="card-time">Сайт и Beget</span>
             </div>
             <h3>05. Регистрация домена .ru и хостинга Beget на своё имя</h3>
             <p>Как оформить домен на себя и безопасно выдать технический доступ специалисту.</p>
           </div>
-          <div class="card-action" style="color:#9ca3af;">В подготовке</div>
+          <div class="card-action" style="color:#9aa0a6;">В подготовке</div>
         </div>
 
         <div class="guide-card soon" data-cat="work" data-keywords="заявки отзывы 152-фз 38-фз партнёрка 15000 менеджер ответы клиентам">
           <div>
             <div class="card-meta">
               <span class="tag-pill tag-soon">Скоро</span>
-              <span style="font-size:12px;color:#9ca3af;">Заявки и 152-ФЗ</span>
+              <span class="card-time">Заявки и 152-ФЗ</span>
             </div>
             <h3>06. Памятка менеджеру: приём заявок и ответы на отзывы по 152-ФЗ</h3>
             <p>Как безопасно отвечать на отзывы на Картах и фиксировать рекомендации по партнёрке.</p>
           </div>
-          <div class="card-action" style="color:#9ca3af;">В подготовке</div>
+          <div class="card-action" style="color:#9aa0a6;">В подготовке</div>
         </div>
       </div>
 
       <div class="empty-state" id="emptyState">
-        <strong>По вашему запросу инструкция пока не найдена.</strong><br>
-        Попробуйте написать короче (например: <em>гугл</em>, <em>вк</em>, <em>фото</em>) или напишите вашему менеджеру в MAX.
+        <strong>По вашему запросу ничего не найдено</strong><br>
+        Попробуйте написать короче (например: <em>гугл</em>, <em>вк</em>, <em>фото</em>) или напишите менеджеру в MAX.
       </div>
 
       <div class="footer-box">
         <div>
           <strong>Нужна помощь на любом шаге?</strong><br>
-          Просто пришлите скриншот экрана в рабочий чат MAX — подскажем за 2 минуты.
+          Пришлите скриншот экрана в рабочий чат MAX — подскажем за 2 минуты.
         </div>
-        <div style="opacity:0.8;font-size:12.5px;">Цифровое агентство • База знаний</div>
+        <div>Цифровое агентство • Партнёрский портал</div>
       </div>
-    </div>
+    </main>
   </div>
 
   <script>
@@ -170,12 +177,7 @@
       }
 
       input.addEventListener('input', applyFilter);
-
-      clearBtn.addEventListener('click', () => {
-        input.value = '';
-        applyFilter();
-        input.focus();
-      });
+      clearBtn.addEventListener('click', () => { input.value = ''; applyFilter(); input.focus(); });
 
       tabs.forEach(btn => {
         btn.addEventListener('click', () => {
